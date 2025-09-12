@@ -38,7 +38,7 @@ return nothing
 
 isWinner(horseNum, horses)
 input: int horseNum, int array horses
-if the value at horses[horseNum] is greater than or equal to lengthTrack:
+if the value at horses[horseNum] is greater than or equal to lengthTrack - 1:
     return true
 else: 
     return false
@@ -56,6 +56,7 @@ start while loop that continues as long as gameOver is false:
         if call isWinner with i and horses:
             print a winner message for horse i
             set gameOver to true
+            break
         if gameOver is false:
             print "Press enter for another turn"
             wait for user input
