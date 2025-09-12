@@ -69,5 +69,5 @@ void printLane(int horseNum, const std::vector<int>& horses) {
 }
 //past the finish line?
 bool isWinner(int horseNum, const std::vector<int>& horses) {
-	return horses[horseNum] >= lengthTrack - 1;
+	return horses[horseNum] >= lengthTrack - 1; //have crossed finish line
 }
