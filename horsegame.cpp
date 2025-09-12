@@ -9,12 +9,6 @@ std::random_device rd;
 std::mt19937 gen(rd());
 std::bernoulli_distribution dist;
 
-void advance(int horseNum, std::vector<int>& horses) {
-	if (dist(gen)) {
-		horses[horseNum]++;
-	}
-}
-
 void advance(int horseNum, std::vector<int>& horses);
 void printLane(int horseNum, const std::vector<int>& horses);
 bool isWinner(int horseNum, const std::vector<int>& horses);
@@ -24,8 +18,8 @@ int main() {
 	bool gameOver = false;
 //loop until horse wins
 	while (!gameOver) {
-		for (int i = 0; i < 50; ++i) {
-			std::cout << std::end1;
+		for (int i = 0; i < horseNum; ++i) {
+			std::cout << std::endl;
 		}
 
 		for (int i = 0; i < horseNum; ++i) { 
@@ -35,17 +29,18 @@ int main() {
 //check for winner
 		for (int i = 0; i < horseNum; ++i) {
 			if (isWinner(i, horses)) {
-				std::count << "\nHorse " << i << " Wins!!\n" << std::end1;
+				std::cout << "\nHorse " << i << " Wins!!\n" << std::endl;
 				gameOver = true;
+				break;
 			}
 		}
 //waits for user
 		if (!gameOver) {
-			std::cout << "Press enter for another turn" << std::end1
-			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n')
+			std::cout << "Press enter for another turn" << std::endl;
+			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 			std::cin.get();
 		} else {
-			std::count << "Press enter to exit." << std::end1;
+			std::cout << "Press enter to exit." << std::endl;
 			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 			std::cin.get();
 		}
@@ -55,7 +50,7 @@ int main() {
 } //end main
 //logic
 void advance(int horseNum, std::vector<int>& horses) {
-	if (dist(gen) == 1) {
+	if (dist(gen)) {
 		horses[horseNum]++;
 	}
 }
@@ -70,9 +65,9 @@ void printLane(int horseNum, const std::vector<int>& horses) {
 	for (int i = horses[horseNum] + 1; i < lengthTrack; ++i) {
 		std::cout << ".";
 	}
-	std::cout << std::end1;
+	std::cout << std::endl;
 }
 //past the finish line?
 bool isWinner(int horseNum, const std::vector<int>& horses) {
-	return horses[horseNum] >= trackLength;
+	return horses[horseNum] >= lengthTrack - 1;
 }
